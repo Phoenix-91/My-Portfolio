@@ -1,52 +1,42 @@
-'use client';
+﻿'use client';
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { BarChart3, Quote } from 'lucide-react';
-import { skillGroups, skillTabs, stack } from '@/lib/data';
-import Ring from './Ring';
-import Stat from './Stat';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { skillGroups, skillTabs } from '@/lib/data';
+import { skillIcons } from '@/lib/skill-icons';
+import Art from './Art';
 
 export default function SkillsView() {
   const [tab, setTab] = useState('All Skills');
+  const reduceMotion = useReducedMotion();
   const list = skillGroups.filter((g) => tab === 'All Skills' || g.tab === tab);
   return (
     <div className="px-5 sm:px-9">
-      <div role="tablist" className="mb-4 flex gap-6 overflow-x-auto border-b border-line">
+      <div role="group" aria-label="Filter skills by category" className="mb-4 flex gap-1.5 overflow-x-auto pb-1">
         {skillTabs.map((t) => (
-          <button key={t} role="tab" aria-selected={t === tab} onClick={() => setTab(t)} className={`relative whitespace-nowrap pb-2.5 text-[13px] ${t === tab ? 'font-semibold text-white' : 'text-mut hover:text-white'}`}>
-            {t}{t === tab && <motion.span layoutId="skilltab" className="absolute inset-x-0 -bottom-px h-0.5 bg-ac" />}
-          </button>
+          <button key={t} type="button" aria-pressed={t === tab} onClick={() => setTab(t)} className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-xs transition-colors ${t === tab ? 'border-ac/30 bg-ac/10 text-[#c6ceff]' : 'border-transparent text-mut hover:text-white'}`}>{t}</button>
         ))}
       </div>
-      <motion.div layout className="grid gap-3.5 md:grid-cols-2 xl:grid-cols-3">
+      <motion.div layout={!reduceMotion} className="grid items-stretch gap-3.5 md:grid-cols-2 xl:grid-cols-3">
         <AnimatePresence mode="popLayout">
-          {list.map(({ name, desc, skills, icon: Icon, ghost: Ghost, color }) => (
-            <motion.article layout key={name} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.25 }} className="card relative min-h-[142px] overflow-hidden">
-              <h2 className="h3"><Icon size={18} style={{ color }} />{name}</h2>
-              <p className="max-w-[210px] text-xs leading-relaxed text-mut">{desc}</p>
-              <div className="mt-3 flex flex-wrap gap-1.5">{skills.map((skill) => <span key={skill.name} className="chip">{skill.name}</span>)}</div>
-              <Ghost size={84} strokeWidth={1.2} className="pointer-events-none absolute right-4 top-6 text-white opacity-[0.07]" />
+          {list.map(({ name, desc, skills, icon: Icon, color }) => (
+            <motion.article layout={!reduceMotion} key={name} initial={reduceMotion ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.18 }} className="card">
+              <h2 className="h3"><Icon size={17} style={{ color }} aria-hidden="true" />{name}</h2>
+              <p className="text-xs leading-relaxed text-mut">{desc}</p>
+              <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={`${name} technologies`}>
+                {skills.map((skill) => {
+                  const SkillIcon = skillIcons[skill.icon];
+                  return <li key={skill.name} className="inline-flex items-center gap-1.5 rounded-md border border-line bg-[#202023] px-2 py-1.5 text-xs text-[#dedee4]"><SkillIcon size={15} style={{ color: skill.color }} aria-hidden="true" />{skill.name}</li>;
+                })}
+              </ul>
             </motion.article>
           ))}
         </AnimatePresence>
+        {tab === 'All Skills' && <div className="relative min-h-[164px] overflow-hidden rounded-xl border border-line">
+          <Art src="/images/desk.png" pixelated className="absolute inset-0" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
+          <p className="absolute bottom-4 left-4 text-xs tracking-wide text-[#d4d4d8]">Code. Build. Repeat.</p>
+        </div>}
       </motion.div>
-      <div className="mt-4 grid gap-3.5 lg:grid-cols-[1.35fr_1fr]">
-        <section className="card !p-5">
-          <h2 className="h3"><BarChart3 size={16} className="text-[#4c8dff]" />Tech Stack Overview</h2>
-          <div className="flex flex-wrap items-center gap-7">
-            <div className="text-center"><Ring value={90} size={104} /><p className="mt-1.5 text-[11px] text-mut">Overall Skills</p></div>
-            <div className="grid flex-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-              <div className="space-y-3">{stack.filter((_, i) => i < 3).map((s) => <Stat key={s.label} {...s} />)}</div>
-              <div className="space-y-3">{stack.filter((_, i) => i >= 3).map((s) => <Stat key={s.label} {...s} />)}</div>
-            </div>
-          </div>
-        </section>
-        <section className="card flex min-h-[150px] flex-col justify-between !p-5" style={{ background: 'linear-gradient(135deg,#2a2a2e,#141416)' }}>
-          <Quote size={18} className="text-mut" />
-          <p className="font-serif text-lg italic">“Code. Build. Innovate.”</p>
-          <p className="text-right text-xs text-mut">— Paramveer Rana</p>
-        </section>
-      </div>
     </div>
   );
 }

@@ -17,7 +17,7 @@ export default function Sidebar() {
         ))}
       </nav>
       <aside className="sticky top-10 hidden h-[calc(100vh-40px)] w-[200px] shrink-0 flex-col gap-3 overflow-hidden border-r border-line bg-panel px-3 py-5 md:flex">
-        <div className="px-2 pb-3 font-serif text-[28px] font-bold italic leading-none">P/</div>
+        <Link href="/" className="px-2 pb-3" aria-label="Paramveer Rana home"><img src="/logo.svg" width={40} height={40} alt="" /></Link>
         <nav className="flex flex-col gap-0.5" aria-label="Primary">
           {nav.map(({ href, label, icon: Icon }) => {
             const on = path === href;
@@ -30,10 +30,7 @@ export default function Sidebar() {
           })}
         </nav>
         <div className="card mt-2 !p-3">
-          <div className="flex items-center gap-1.5 text-xs font-semibold"><Github size={14} />GitHub Stats</div>
-          <p className="mt-2 text-[11px] text-mut">Total Contributions</p>
-          <p className="mb-2 text-xl font-semibold">1.2k+ <span className="text-sm text-[#3fb950]">↗</span></p>
-          <Heatmap weeks={12} gap={2} />
+          <Heatmap compact />
         </div>
         <div className="card mt-auto !p-2 text-center">
           <Art src="/images/cat.png" className="mb-1.5 h-[80px] rounded-lg" fallback="linear-gradient(135deg,#2a2630,#15151a)" />

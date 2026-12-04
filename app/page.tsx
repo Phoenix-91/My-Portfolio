@@ -7,7 +7,6 @@ import Heatmap from '@/components/Heatmap';
 import Timeline from '@/components/Timeline';
 import { academics, experience, homeChips, nav, profile, projects } from '@/lib/data';
 
-const months = ['Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
 const dots = ['#5bc0eb', '#e8e8ea', '#4c8dff', '#7ac74f', '#9aa0a6', '#3fb950', '#ffd43b', '#ee4c2c', '#b36bf2', '#ff9900', '#2496ed', '#326ce5'];
 
 export default function HomePage() {
@@ -19,7 +18,7 @@ export default function HomePage() {
         <Art src="/images/avatar.png" fallback="linear-gradient(135deg,#2c2c34,#18181d)" className="-mt-[46px] h-[88px] w-[88px] rounded-2xl border-[3px] border-bg" />
         <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="flex items-center gap-3 text-[30px] font-bold leading-tight"><Laptop size={30} className="text-[#cfd3da]" />{profile.name}</h1>
+            <h1 className="flex items-center gap-3 text-[30px] font-bold leading-tight"><img src="/logo.svg" width={36} height={36} alt="Paramveer Rana monogram" />{profile.name}</h1>
             <p className="mt-1 text-[13px] text-mut">{profile.role.join('  ·  ')}</p>
             <p className="mt-5 border-l-2 border-[#555] pl-3 text-[13px] italic text-mut">“{profile.quote}”</p>
           </div>
@@ -46,9 +45,7 @@ export default function HomePage() {
 
           <div className="min-w-0 space-y-9 lg:border-x lg:border-line lg:px-7">
             <section>
-              <div className="mb-3 flex items-center justify-between"><p className="h3 !mb-0"><BarChart3 size={16} className="text-[#4c8dff]" />GitHub Activity</p><span className="text-xs text-mut">Total Contributions: 1,200+ ↗</span></div>
-              <div className="mb-1.5 flex justify-between text-[10px] text-mut">{months.map((m) => <span key={m}>{m}</span>)}</div>
-              <Heatmap weeks={52} />
+              <Heatmap />
             </section>
             <div className="grid gap-9 md:grid-cols-2">
               <section>

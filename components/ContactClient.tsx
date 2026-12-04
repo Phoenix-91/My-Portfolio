@@ -1,37 +1,61 @@
-'use client';
+﻿'use client';
 import { useState, type FormEvent } from 'react';
-import { Check, Copy, Mail, Send, Tag, User, Pencil } from 'lucide-react';
+import { Check, Copy, Mail, Send } from 'lucide-react';
 import { profile } from '@/lib/data';
 
 export function CopyEmail() {
-  const [done, setDone] = useState(false);
+  const [status, setStatus] = useState('');
   const copy = async () => {
-    try { await navigator.clipboard.writeText(profile.email); setDone(true); setTimeout(() => setDone(false), 1500); } catch { /* clipboard unavailable */ }
+    try { await navigator.clipboard.writeText(profile.email); setStatus('Copied'); }
+    catch { setStatus('Select the email address to copy it.'); }
   };
-  return <button onClick={copy} aria-label="Copy email" className="text-mut hover:text-white">{done ? <Check size={13} className="text-[#3fb950]" /> : <Copy size={13} />}</button>;
+  return <span className="relative shrink-0">
+    <button type="button" onClick={copy} aria-label="Copy email address" className="rounded p-1.5 text-mut hover:bg-white/5 hover:text-white">{status === 'Copied' ? <Check size={15} className="text-[#3fb950]" /> : <Copy size={15} />}</button>
+    <span role="status" className="absolute right-0 top-full z-10 whitespace-nowrap rounded bg-panel text-xs text-mut">{status}</span>
+  </span>;
 }
 
-const field = 'flex items-center gap-2 rounded-lg border border-line bg-[#1d1d20] px-3 py-2 text-[13px] focus-within:border-ac';
+const field = 'w-full rounded-lg border border-line bg-[#1d1d20] px-3 py-2.5 text-[13px] text-white outline-none placeholder:text-[#777782] focus:border-ac';
 
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
-  const submit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const body = `${d.get('message')}\n\n— ${d.get('name')} (${d.get('email')})`;
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(String(d.get('subject')))}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+  const [opened, setOpened] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [copyStatus, setCopyStatus] = useState('');
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const subject = String(data.get('subject') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+    if (!name || !subject || !message) {
+      setCopyStatus('Please add your name, subject, and message.');
+      return;
+    }
+    const body = `${message}\n\nFrom: ${name}\nReply to: ${email}`;
+    setDraft(`To: ${profile.email}\nSubject: ${subject}\n\n${body}`);
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setOpened(true);
+    setCopyStatus('');
   };
-  return (
-    <form onSubmit={submit} className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div><label htmlFor="n" className="mb-1.5 block text-xs">Name</label><div className={field}><User size={14} className="text-mut" /><input id="n" name="name" required placeholder="Name" className="w-full bg-transparent outline-none placeholder:text-mut" /></div></div>
-        <div className="sm:pt-[22px]"><div className={field}><Mail size={14} className="text-mut" /><input name="email" type="email" required placeholder="Email Address" aria-label="Email address" className="w-full bg-transparent outline-none placeholder:text-mut" /></div></div>
-      </div>
-      <div><label htmlFor="s" className="mb-1.5 block text-xs">Subject</label><div className={field}><Tag size={14} className="text-mut" /><input id="s" name="subject" required placeholder="Subject" className="w-full bg-transparent outline-none placeholder:text-mut" /></div></div>
-      <div className={`${field} items-start`}><Pencil size={14} className="mt-0.5 text-mut" /><textarea name="message" required rows={5} placeholder="Your Message" aria-label="Message" className="w-full resize-y bg-transparent outline-none placeholder:text-mut" /></div>
-      <button className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#4a52a8] py-2.5 text-[13px] font-semibold transition-colors hover:bg-[#5560c4]"><Send size={14} />Send Message</button>
-      {sent && <p className="text-xs text-mut" role="status">Your mail app should open with the message ready to send.</p>}
-    </form>
-  );
+  const copyDraft = async () => {
+    try { await navigator.clipboard.writeText(draft); setCopyStatus('Draft copied. Paste it into your email app.'); }
+    catch { setCopyStatus('Copy the draft below into your email app.'); }
+  };
+  return <form onSubmit={submit} onChange={() => { setOpened(false); setCopyStatus(''); }} className="space-y-3.5">
+    <div className="grid gap-3 sm:grid-cols-2">
+      <div><label htmlFor="contact-name" className="mb-1.5 block text-xs">Name</label><input id="contact-name" name="name" autoComplete="name" required maxLength={100} placeholder="Your name" className={field} /></div>
+      <div><label htmlFor="contact-email" className="mb-1.5 block text-xs">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" className={field} /></div>
+    </div>
+    <div><label htmlFor="contact-subject" className="mb-1.5 block text-xs">Subject</label><input id="contact-subject" name="subject" required maxLength={150} placeholder="What would you like to discuss?" className={field} /></div>
+    <div><label htmlFor="contact-message" className="mb-1.5 block text-xs">Message</label><textarea id="contact-message" name="message" required maxLength={2000} rows={5} placeholder="Tell me a little about your idea..." className={`${field} min-h-[120px] resize-y`} /></div>
+    <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#4a52a8] py-2.5 text-[13px] font-semibold transition-colors hover:bg-[#5560c4]"><Send size={14} />Open email draft</button>
+    {opened && <div className="rounded-lg border border-line p-3 text-xs leading-relaxed text-mut">
+      <p role="status">Your email app should open. Send the draft there to deliver your message.</p>
+      <button type="button" onClick={copyDraft} className="mt-2 inline-flex items-center gap-1.5 text-[#aab9ff]"><Copy size={13} />Copy draft instead</button>
+      <details className="mt-2"><summary className="cursor-pointer">Email app didn&apos;t open?</summary><p className="mt-2">Copy this draft into your email service:</p><pre className="mt-2 whitespace-pre-wrap break-words font-sans">{draft}</pre></details>
+    </div>}
+    {copyStatus && <p role="status" className="text-xs text-mut">{copyStatus}</p>}
+    <p className="flex items-center gap-1.5 text-[11px] text-mut"><Mail size={12} />Your message is sent through your own email app.</p>
+  </form>;
 }

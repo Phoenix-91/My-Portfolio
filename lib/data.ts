@@ -1,4 +1,5 @@
 import { Atom, Bot, Boxes, Briefcase, Cloud, Database, GraduationCap, Github, Hexagon, Home, Leaf, Mail, Server, User, Wrench, type LucideIcon } from 'lucide-react';
+import type { SkillIconName } from './skill-icons';
 
 export const profile = {
   name: 'Paramveer Rana',
@@ -26,7 +27,7 @@ export const COLORS = { blue: '#5b8def', green: '#3fb950', purple: '#9b6bf2', sk
 
 export interface Skill {
   name: string;
-  icon: string;         // react-icons identifier
+  icon: SkillIconName;
   color: string;
 }
 export interface SkillGroup {
@@ -72,9 +73,9 @@ export const skillGroups: SkillGroup[] = [
   {
     tab: 'AI / ML', name: 'AI / ML', desc: 'Building intelligent systems and exploring AI.',
     skills: [
-      { name: 'NumPy', icon: 'SiNumpy', color: '#013243' },
-      { name: 'Pandas', icon: 'SiPandas', color: '#150458' },
-      { name: 'Matplotlib', icon: 'SiPlotly', color: '#3F4F75' },
+      { name: 'NumPy', icon: 'SiNumpy', color: '#71B9D3' },
+      { name: 'Pandas', icon: 'SiPandas', color: '#B5A6ED' },
+      { name: 'Matplotlib', icon: 'Matplotlib', color: '#80B4E3' },
     ],
     icon: Bot, ghost: Bot, color: '#b36bf2',
   },
@@ -87,20 +88,13 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Linux', icon: 'SiLinux', color: '#FCC624' },
       { name: 'Nginx', icon: 'SiNginx', color: '#009639' },
       { name: 'CI/CD', icon: 'SiGithubactions', color: '#2088FF' },
+      { name: 'Git', icon: 'SiGit', color: '#F05032' },
     ],
     icon: Cloud, ghost: Cloud, color: '#4aa3ff',
   },
-  {
-    tab: 'Tools', name: 'Tools & Others', desc: 'Productivity and development tools I use daily.',
-    skills: [
-      { name: 'Git', icon: 'SiGit', color: '#F05032' },
-      { name: 'GitHub', icon: 'SiGithub', color: '#ffffff' },
-    ],
-    icon: Wrench, ghost: Github, color: '#5b8def',
-  },
 ];
 
-export const skillTabs = ['All Skills', 'Frontend', 'Backend', 'AI / ML', 'DevOps', 'Tools'];
+export const skillTabs = ['All Skills', 'Frontend', 'Backend', 'AI / ML', 'DevOps'];
 
 export const homeChips = [
   'React', 'Next.js', 'TypeScript', 'JavaScript', 'Node.js', 'Express',
@@ -108,14 +102,6 @@ export const homeChips = [
   'Docker', 'Kubernetes', 'AWS', 'Linux', 'Nginx', 'Git', 'CI/CD', 'Tailwind CSS',
 ];
 
-export const stack = [
-  { label: 'Frontend', value: 90, color: COLORS.blue },
-  { label: 'Backend', value: 85, color: COLORS.sky },
-  { label: 'AI / ML', value: 80, color: COLORS.green },
-  { label: 'DevOps', value: 75, color: COLORS.green },
-  { label: 'Tools', value: 90, color: COLORS.purple },
-  { label: 'Database', value: 85, color: COLORS.sky },
-];
 
 /* ── Projects ── */
 
@@ -128,6 +114,7 @@ export interface Project {
   cat: 'Web Apps' | 'AI / ML' | 'DevOps' | 'Other';
   image: string;
   github?: string;
+  demo?: string;
 }
 
 export const projects: Project[] = [
@@ -158,6 +145,13 @@ export const projects: Project[] = [
     tags: ['Python', 'Flask', 'FAISS'],
     cat: 'AI / ML', image: '/images/projects/pdf-rag.png',
     github: 'https://github.com/Phoenix-91/pdf_RAG.git',
+  },
+  {
+    slug: 'collab-canvas', name: 'CollabCanvas', sub: 'Collaborative Whiteboard',
+    desc: 'A collaborative whiteboard with live cursors, shared boards, drawing tools, and persistent canvases.',
+    tags: ['Next.js', 'TypeScript', 'Socket.IO', 'MongoDB', 'Express', 'Konva'],
+    cat: 'Web Apps', image: '/images/projects/collab-canvas.svg',
+    github: 'https://github.com/Phoenix-91/collab-canvas',
   },
 ];
 
