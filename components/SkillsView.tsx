@@ -20,11 +20,11 @@ export default function SkillsView() {
       </div>
       <motion.div layout className="grid gap-3.5 md:grid-cols-2 xl:grid-cols-3">
         <AnimatePresence mode="popLayout">
-          {list.map(({ name, desc, tags, icon: Icon, ghost: Ghost, color }) => (
+          {list.map(({ name, desc, skills, icon: Icon, ghost: Ghost, color }) => (
             <motion.article layout key={name} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.25 }} className="card relative min-h-[142px] overflow-hidden">
               <h2 className="h3"><Icon size={18} style={{ color }} />{name}</h2>
               <p className="max-w-[210px] text-xs leading-relaxed text-mut">{desc}</p>
-              <div className="mt-3 flex flex-wrap gap-1.5">{tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+              <div className="mt-3 flex flex-wrap gap-1.5">{skills.map((skill) => <span key={skill.name} className="chip">{skill.name}</span>)}</div>
               <Ghost size={84} strokeWidth={1.2} className="pointer-events-none absolute right-4 top-6 text-white opacity-[0.07]" />
             </motion.article>
           ))}
