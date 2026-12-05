@@ -1,4 +1,5 @@
 import { AtSign, Github, Linkedin, Mail, MessageSquare } from 'lucide-react';
+import { SiLeetcode } from 'react-icons/si';
 import { ContactForm, CopyEmail } from '@/components/ContactClient';
 import Art from '@/components/Art';
 import Fade from '@/components/Fade';
@@ -20,6 +21,7 @@ export default function ContactPage() {
           <div className="mt-4 flex flex-wrap gap-2">
             <a href={`https://${profile.github}`} target="_blank" rel="noopener noreferrer" className="btn"><Github size={15} />GitHub</a>
             <a href={`https://${profile.linkedin}`} target="_blank" rel="noopener noreferrer" className="btn"><Linkedin size={15} />LinkedIn</a>
+            <a href={`https://${profile.leetcode}`} target="_blank" rel="noopener noreferrer" className="btn"><SiLeetcode size={15} />LeetCode</a>
           </div>
         </section>
         <Art src="/gif%202.gif" pixelated className="h-[150px] rounded-xl border border-line" />

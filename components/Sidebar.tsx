@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Github, Laptop, Linkedin, Mail } from 'lucide-react';
+import { SiLeetcode } from 'react-icons/si';
 import { nav, profile } from '@/lib/data';
 import Heatmap from './Heatmap';
 import Art from './Art';
@@ -42,6 +43,7 @@ export default function Sidebar() {
           <div className="mt-3 flex gap-4 text-mut">
             <a href={`https://${profile.github}`} aria-label="GitHub"><Github size={15} /></a>
             <a href={`https://${profile.linkedin}`} aria-label="LinkedIn"><Linkedin size={15} /></a>
+            <a href={`https://${profile.leetcode}`} aria-label="LeetCode"><SiLeetcode size={15} /></a>
             <a href={`mailto:${profile.email}`} aria-label="Email"><Mail size={15} /></a>
           </div>
         </div>

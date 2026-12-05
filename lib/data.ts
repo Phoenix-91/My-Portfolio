@@ -9,7 +9,7 @@ export const profile = {
   github: 'github.com/phoenix-91',
   githubUsername: 'phoenix-91',
   linkedin: 'www.linkedin.com/in/paramveer-rana-719545324',
-  leetcode: 'leetcode.com/u/Phoenix-91',
+  leetcode: 'leetcode.com/phoenix-91',
   site: 'paramveer.dev',
 };
 

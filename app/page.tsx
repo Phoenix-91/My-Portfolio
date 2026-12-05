@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { FileText, ArrowRight, BarChart3, Compass, ExternalLink, Github, GraduationCap, Globe, Laptop, Linkedin, Mail, RefreshCw, Rocket, User, Briefcase, Wrench } from 'lucide-react';
+import { FileText, ArrowRight, BarChart3, Compass, ExternalLink, Github, GraduationCap, Laptop, Linkedin, Mail, RefreshCw, Rocket, User, Briefcase, Wrench } from 'lucide-react';
+import { SiLeetcode } from 'react-icons/si';
 import TopBar from '@/components/TopBar';
 import Art from '@/components/Art';
 import Fade from '@/components/Fade';
@@ -97,7 +98,7 @@ export default function HomePage() {
             <a className="btn" href={`https://${profile.github}`}><Github size={15} />GitHub</a>
             <a className="btn" href={`https://${profile.linkedin}`}><Linkedin size={15} />Linkedin</a>
             <a className="btn" href={`mailto:${profile.email}`}><Mail size={15} />Email</a>
-            <a className="btn" href={`https://${profile.site}`}><Globe size={15} />Portfolio</a>
+            <a className="btn" href={`https://${profile.leetcode}`}><SiLeetcode size={15} />LeetCode</a>
           </div>
         </div>
       </Fade>
