@@ -33,7 +33,7 @@ export default function Sidebar() {
           <Heatmap compact />
         </div>
         <div className="card mt-auto !p-2 text-center">
-          <Art src="/images/cat.png" className="mb-1.5 h-[80px] rounded-lg" fallback="linear-gradient(135deg,#2a2630,#15151a)" />
+          <Art src="/gif%202.gif" className="mb-1.5 h-[80px] rounded-lg" fallback="linear-gradient(135deg,#2a2630,#15151a)" />
           <p className="flex items-center justify-center gap-1.5 text-[11px] text-mut">Keep coding... <Laptop size={12} /></p>
         </div>
         <div className="px-1 pt-1">

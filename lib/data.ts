@@ -119,6 +119,20 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'collab-canvas', name: 'CollabCanvas', sub: 'Collaborative Whiteboard',
+    desc: 'A collaborative whiteboard with live cursors, shared boards, drawing tools, and persistent canvases.',
+    tags: ['Next.js', 'TypeScript', 'Socket.IO', 'MongoDB', 'Express', 'Konva'],
+    cat: 'Web Apps', image: '/images/projects/collab-canvas.svg',
+    github: 'https://github.com/Phoenix-91/collab-canvas',
+  },
+  {
+    slug: 'pdf-rag', name: 'PDF RAG', sub: 'Chat with PDFs',
+    desc: 'Chat with your PDF documents using RAG and Groq.',
+    tags: ['Python', 'Flask', 'FAISS'],
+    cat: 'AI / ML', image: '/images/projects/pdf-rag.png',
+    github: 'https://github.com/Phoenix-91/pdf_RAG.git',
+  },
+  {
     slug: 'nexus-ai', name: 'Nexus AI', sub: 'AI Interview Preparation Platform',
     desc: 'An intelligent platform to prepare for interviews with AI-powered mock interviews, resume analysis and ATS checker.',
     tags: ['Next.js', 'TypeScript', 'Groq', 'MongoDB', 'Clerk', 'Tailwind'],
@@ -138,20 +152,6 @@ export const projects: Project[] = [
     tags: ['Python', 'LangChain', 'FAISS', 'Groq'],
     cat: 'AI / ML', image: '/images/projects/mindsync.png',
     github: 'https://github.com/Phoenix-91/research-Rag.git',
-  },
-  {
-    slug: 'pdf-rag', name: 'PDF RAG', sub: 'Chat with PDFs',
-    desc: 'Chat with your PDF documents using RAG and Groq.',
-    tags: ['Python', 'Flask', 'FAISS'],
-    cat: 'AI / ML', image: '/images/projects/pdf-rag.png',
-    github: 'https://github.com/Phoenix-91/pdf_RAG.git',
-  },
-  {
-    slug: 'collab-canvas', name: 'CollabCanvas', sub: 'Collaborative Whiteboard',
-    desc: 'A collaborative whiteboard with live cursors, shared boards, drawing tools, and persistent canvases.',
-    tags: ['Next.js', 'TypeScript', 'Socket.IO', 'MongoDB', 'Express', 'Konva'],
-    cat: 'Web Apps', image: '/images/projects/collab-canvas.svg',
-    github: 'https://github.com/Phoenix-91/collab-canvas',
   },
 ];
 

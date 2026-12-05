@@ -4,7 +4,7 @@ import Art from './Art';
 
 export default function ProjectCard({ p, compact = false }: { p: Project; compact?: boolean }) {
   return (
-    <article className="card flex h-full flex-col overflow-hidden !p-0">
+    <article id={p.slug} className="card flex h-full scroll-mt-24 flex-col overflow-hidden !p-0 target:border-ac">
       <Art src={p.image} className={compact ? 'h-[84px]' : 'h-[110px]'} />
       <div className="flex flex-1 flex-col gap-1.5 p-3">
         <h3 className="flex items-center gap-1.5 text-[13px] font-semibold">{p.name}<ExternalLink size={11} className="text-mut" /></h3>

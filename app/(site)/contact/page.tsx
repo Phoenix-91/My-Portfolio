@@ -1,4 +1,4 @@
-﻿import { AtSign, Github, Linkedin, Mail, MessageSquare } from 'lucide-react';
+import { AtSign, Github, Linkedin, Mail, MessageSquare } from 'lucide-react';
 import { ContactForm, CopyEmail } from '@/components/ContactClient';
 import Art from '@/components/Art';
 import Fade from '@/components/Fade';
@@ -22,11 +22,11 @@ export default function ContactPage() {
             <a href={`https://${profile.linkedin}`} target="_blank" rel="noopener noreferrer" className="btn"><Linkedin size={15} />LinkedIn</a>
           </div>
         </section>
-        <Art src="/images/desk.png" pixelated className="h-[150px] rounded-xl border border-line" />
+        <Art src="/gif%202.gif" pixelated className="h-[150px] rounded-xl border border-line" />
       </div>
       <section className="card min-w-0 !p-5">
         <h2 className="h3"><MessageSquare size={16} className="text-ac" />Write a message</h2>
-        <p className="mb-5 text-xs leading-relaxed text-mut">Compose your message here, then send it with your email app.</p>
+        <p className="mb-5 text-xs leading-relaxed text-mut">Send me a message directly using the form below.</p>
         <ContactForm />
       </section>
     </div>

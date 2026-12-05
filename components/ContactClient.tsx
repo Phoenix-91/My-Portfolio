@@ -1,5 +1,5 @@
-﻿'use client';
-import { useState, type FormEvent } from 'react';
+'use client';
+import { useRef, useState, type FormEvent } from 'react';
 import { Check, Copy, Mail, Send } from 'lucide-react';
 import { profile } from '@/lib/data';
 
@@ -18,44 +18,71 @@ export function CopyEmail() {
 const field = 'w-full rounded-lg border border-line bg-[#1d1d20] px-3 py-2.5 text-[13px] text-white outline-none placeholder:text-[#777782] focus:border-ac';
 
 export function ContactForm() {
-  const [opened, setOpened] = useState(false);
-  const [draft, setDraft] = useState('');
-  const [copyStatus, setCopyStatus] = useState('');
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [feedback, setFeedback] = useState('');
+  const sending = useRef(false);
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    if (sending.current) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get('name') ?? '').trim();
     const email = String(data.get('email') ?? '').trim();
     const subject = String(data.get('subject') ?? '').trim();
     const message = String(data.get('message') ?? '').trim();
-    if (!name || !subject || !message) {
-      setCopyStatus('Please add your name, subject, and message.');
+    if (!name || !email || !subject || !message) {
+      setStatus('error');
+      setFeedback('Please complete every field before sending.');
       return;
     }
-    const body = `${message}\n\nFrom: ${name}\nReply to: ${email}`;
-    setDraft(`To: ${profile.email}\nSubject: ${subject}\n\n${body}`);
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setOpened(true);
-    setCopyStatus('');
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus('error');
+      setFeedback('The contact form is temporarily unavailable. Please use the email link below.');
+      return;
+    }
+    sending.current = true;
+    setStatus('sending');
+    setFeedback('');
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          service_id: serviceId,
+          template_id: templateId,
+          user_id: publicKey,
+          template_params: { name, email, from_name: name, from_email: email, reply_to: email, subject, title: subject, message, to_name: profile.name },
+        }),
+      });
+      if (!response.ok) throw new Error('Delivery failed');
+      form.reset();
+      setStatus('success');
+      setFeedback('Message sent! Thank you for getting in touch.');
+    } catch {
+      setStatus('error');
+      setFeedback('We could not confirm delivery. Your message is still here; try again or email me directly.');
+    } finally {
+      window.clearTimeout(timeout);
+      sending.current = false;
+    }
   };
-  const copyDraft = async () => {
-    try { await navigator.clipboard.writeText(draft); setCopyStatus('Draft copied. Paste it into your email app.'); }
-    catch { setCopyStatus('Copy the draft below into your email app.'); }
-  };
-  return <form onSubmit={submit} onChange={() => { setOpened(false); setCopyStatus(''); }} className="space-y-3.5">
-    <div className="grid gap-3 sm:grid-cols-2">
-      <div><label htmlFor="contact-name" className="mb-1.5 block text-xs">Name</label><input id="contact-name" name="name" autoComplete="name" required maxLength={100} placeholder="Your name" className={field} /></div>
-      <div><label htmlFor="contact-email" className="mb-1.5 block text-xs">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" className={field} /></div>
-    </div>
-    <div><label htmlFor="contact-subject" className="mb-1.5 block text-xs">Subject</label><input id="contact-subject" name="subject" required maxLength={150} placeholder="What would you like to discuss?" className={field} /></div>
-    <div><label htmlFor="contact-message" className="mb-1.5 block text-xs">Message</label><textarea id="contact-message" name="message" required maxLength={2000} rows={5} placeholder="Tell me a little about your idea..." className={`${field} min-h-[120px] resize-y`} /></div>
-    <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#4a52a8] py-2.5 text-[13px] font-semibold transition-colors hover:bg-[#5560c4]"><Send size={14} />Open email draft</button>
-    {opened && <div className="rounded-lg border border-line p-3 text-xs leading-relaxed text-mut">
-      <p role="status">Your email app should open. Send the draft there to deliver your message.</p>
-      <button type="button" onClick={copyDraft} className="mt-2 inline-flex items-center gap-1.5 text-[#aab9ff]"><Copy size={13} />Copy draft instead</button>
-      <details className="mt-2"><summary className="cursor-pointer">Email app didn&apos;t open?</summary><p className="mt-2">Copy this draft into your email service:</p><pre className="mt-2 whitespace-pre-wrap break-words font-sans">{draft}</pre></details>
-    </div>}
-    {copyStatus && <p role="status" className="text-xs text-mut">{copyStatus}</p>}
-    <p className="flex items-center gap-1.5 text-[11px] text-mut"><Mail size={12} />Your message is sent through your own email app.</p>
+  return <form onSubmit={submit} onChange={() => { if (status !== 'sending') { setStatus('idle'); setFeedback(''); } }} className="space-y-3.5" aria-busy={status === 'sending'}>
+    <fieldset disabled={status === 'sending'} className="space-y-3.5 disabled:opacity-70">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div><label htmlFor="contact-name" className="mb-1.5 block text-xs">Name</label><input id="contact-name" name="name" autoComplete="name" required maxLength={100} placeholder="Your name" className={field} /></div>
+        <div><label htmlFor="contact-email" className="mb-1.5 block text-xs">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" className={field} /></div>
+      </div>
+      <div><label htmlFor="contact-subject" className="mb-1.5 block text-xs">Subject</label><input id="contact-subject" name="subject" required maxLength={150} placeholder="What would you like to discuss?" className={field} /></div>
+      <div><label htmlFor="contact-message" className="mb-1.5 block text-xs">Message</label><textarea id="contact-message" name="message" required maxLength={2000} rows={5} placeholder="Tell me a little about your idea..." className={field + ' min-h-[120px] resize-y'} /></div>
+      <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#4a52a8] py-2.5 text-[13px] font-semibold transition-colors hover:bg-[#5560c4] disabled:cursor-wait"><Send size={14} />{status === 'sending' ? 'Sending...' : 'Send message'}</button>
+    </fieldset>
+    {feedback && <p role={status === 'error' ? 'alert' : 'status'} className={'text-sm ' + (status === 'success' ? 'text-[#6edb87]' : 'text-[#f0b8b8]')}>{feedback}</p>}
+    <a href={'mailto:' + profile.email} className="flex items-center gap-1.5 text-xs text-mut hover:text-white"><Mail size={12} />Prefer email? Contact me directly.</a>
   </form>;
 }

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Cloud, Globe, LayoutGrid, Plus, Sparkles, type LucideIcon } from 'lucide-react';
@@ -11,6 +11,18 @@ const cats: { name: string; icon: LucideIcon }[] = [{ name: 'All', icon: LayoutG
 
 export default function ProjectsView() {
   const [cat, setCat] = useState('All');
+  useEffect(() => {
+    const revealProject = () => {
+      if (!projects.some(p => `#${p.slug}` === window.location.hash)) return;
+      setCat('All');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: 'start' });
+      }));
+    };
+    revealProject();
+    window.addEventListener('hashchange', revealProject);
+    return () => window.removeEventListener('hashchange', revealProject);
+  }, []);
   const list = projects.filter((p) => cat === 'All' || p.cat === cat);
   return (
     <div className="px-5 sm:px-9">

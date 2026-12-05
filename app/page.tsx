@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BarChart3, Compass, ExternalLink, Github, GraduationCap, Globe, Laptop, Linkedin, Mail, RefreshCw, Rocket, User, Briefcase, Wrench } from 'lucide-react';
+import { FileText, ArrowRight, BarChart3, Compass, ExternalLink, Github, GraduationCap, Globe, Laptop, Linkedin, Mail, RefreshCw, Rocket, User, Briefcase, Wrench } from 'lucide-react';
 import TopBar from '@/components/TopBar';
 import Art from '@/components/Art';
 import Fade from '@/components/Fade';
@@ -22,7 +22,7 @@ export default function HomePage() {
             <p className="mt-1 text-[13px] text-mut">{profile.role.join('  ·  ')}</p>
             <p className="mt-5 border-l-2 border-[#555] pl-3 text-[13px] italic text-mut">“{profile.quote}”</p>
           </div>
-          <span className="flex items-center gap-2 rounded-full border border-line px-4 py-1.5 text-xs"><i className="h-2 w-2 rounded-full bg-[#3fb950]" />Available for Opportunities</span>
+          <div className="flex flex-wrap items-center gap-3"><a href="/Resume.pdf" target="_blank" rel="noopener noreferrer" className="btn"><FileText size={16} />View Resume</a><span className="flex items-center gap-2 rounded-full border border-line px-4 py-1.5 text-xs"><i className="h-2 w-2 rounded-full bg-[#3fb950]" />Available for Opportunities</span></div>
         </div>
         <hr className="my-7 border-line" />
 
@@ -34,7 +34,7 @@ export default function HomePage() {
                 <Link key={href} href={href} className="flex items-center gap-2.5 rounded-md px-1 py-1.5 text-[13px] text-[#c8c8ce] hover:text-white"><Icon size={15} />{label}</Link>
               ))}
             </nav>
-            <Art src="/images/desk.png" className="mt-6 h-[88px] rounded-lg" />
+            <Art src="/gif%202.gif" className="mt-6 h-[88px] rounded-lg" />
             <p className="mt-2 flex items-center gap-1.5 text-[11px] text-mut">Code. Build. Repeat. <RefreshCw size={11} /></p>
             <svg viewBox="0 0 200 130" className="mt-auto pt-10 opacity-60" aria-hidden>
               <path d="M0 130 L55 40 L80 70 L105 30 L170 130Z" fill="#2a2a2e" />
@@ -83,7 +83,7 @@ export default function HomePage() {
                 <span className="chip !px-3 !py-1.5">+ 7 more...</span>
               </div>
             </section>
-            <Art src="/images/space.png" className="h-[84px] rounded-xl" fallback="linear-gradient(135deg,#0a1230,#2a3a78)" />
+            <Art src="/gif1.jpg" className="h-[84px] rounded-xl" fallback="linear-gradient(135deg,#0a1230,#2a3a78)" />
             <section>
               <p className="h3"><GraduationCap size={16} className="text-mut" />Academics</p>
               <Timeline items={academics} />
