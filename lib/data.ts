@@ -115,6 +115,7 @@ export interface Project {
   image: string;
   github?: string;
   demo?: string;
+  imagePosition?: string;
 }
 
 export const projects: Project[] = [
@@ -133,10 +134,11 @@ export const projects: Project[] = [
     github: 'https://github.com/Phoenix-91/pdf_RAG.git',
   },
   {
-    slug: 'nexus-ai', name: 'Nexus AI', sub: 'AI Interview Preparation Platform',
-    desc: 'An intelligent platform to prepare for interviews with AI-powered mock interviews, resume analysis and ATS checker.',
-    tags: ['Next.js', 'TypeScript', 'Groq', 'MongoDB', 'Clerk', 'Tailwind'],
-    cat: 'AI / ML', image: '/images/nexus.png',
+    slug: 'skills-lab', name: 'Skills Lab', sub: 'AI Interview Practice',
+    desc: 'Practice interviews with Nova by voice or text and get personalized feedback on your answers.',
+    tags: ['MERN', 'FastAPI', 'Groq'],
+    cat: 'AI / ML', image: '/images/projects/skills-lab.png', imagePosition: 'center bottom',
+    demo: 'https://labs.paramdev.site',
     github: 'https://github.com/Phoenix-91/Nexus_AI.git',
   },
   {

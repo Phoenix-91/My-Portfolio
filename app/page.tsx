@@ -64,11 +64,11 @@ export default function HomePage() {
               <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
                 {projects.slice(0, 4).map((p) => (
                   <Link key={p.slug} href="/projects" className="card block overflow-hidden !p-0 transition-colors hover:border-[#444]">
-                    <Art src={p.image} className="h-[66px]" />
+                    <Art src={p.image} position={p.imagePosition} className="h-[66px]" />
                     <div className="p-2.5">
                       <p className="flex items-center justify-between text-xs font-semibold">{p.name}<ExternalLink size={10} className="text-mut" /></p>
                       <p className="text-[10px] text-mut">{p.sub}</p>
-                      <div className="mt-1.5 flex gap-1.5">{p.tags.slice(0, 2).map((t) => <span key={t} className="chip !px-2 !text-[9px]">{t}</span>)}</div>
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">{p.tags.slice(0, 3).map((t) => <span key={t} className="chip !px-2 !text-[9px]">{t}</span>)}</div>
                     </div>
                   </Link>
                 ))}
